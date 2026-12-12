@@ -1,0 +1,10 @@
+{
+  "name": "@aadi/design-tokens",
+  "version": "0.1.0",
+  "description": "Platform-neutral colors, typography, spacing, radii and breakpoints for every Aadi web and mobile product. No UI framework dependency.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "publishConfig": { "registry": "https://npm.pkg.github.com" },
+  "repository": "github:aadiTechnology/aadi-ui-libraries"
+}

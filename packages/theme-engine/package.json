@@ -1,0 +1,11 @@
+{
+  "name": "@aadi/theme-engine",
+  "version": "0.1.0",
+  "description": "Resolves platform, product, tenant and user UI configuration in that order, accepting only declared keys and values. Presentation only: never authorization.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": { "@aadi/design-tokens": "0.1.0" },
+  "publishConfig": { "registry": "https://npm.pkg.github.com" },
+  "repository": "github:aadiTechnology/aadi-ui-libraries"
+}

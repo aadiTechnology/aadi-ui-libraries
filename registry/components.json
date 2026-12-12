@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "note": "Search this file before creating any UI component. Status: proposed | in_development | approved | deprecated.",
+  "components": [
+    { "name": "Button", "package": "@aadi/web-ui", "platform": ["web"], "category": "buttons", "status": "proposed", "configurableProperties": ["size", "shape"], "documentation": "docs/components/button.md" },
+    { "name": "PrimaryButton", "package": "@aadi/mobile-ui", "platform": ["mobile"], "category": "buttons", "status": "proposed", "configurableProperties": ["size", "shape"], "documentation": "docs/components/button.md" },
+    { "name": "DataTable", "package": "@aadi/web-ui", "platform": ["web"], "category": "data-display", "status": "proposed", "configurableProperties": ["density", "pageSize"], "documentation": "docs/components/data-table.md" },
+    { "name": "ListItem", "package": "@aadi/mobile-ui", "platform": ["mobile"], "category": "data-display", "status": "proposed", "configurableProperties": [], "documentation": "docs/components/data-table.md", "note": "The mobile equivalent of DataTable (list and card patterns)" }
+  ]
+}
