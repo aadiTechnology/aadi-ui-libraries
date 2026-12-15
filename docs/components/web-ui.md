@@ -23,6 +23,12 @@ const { config } = resolve({ tenant: await fetchTenantConfig() });
 | `TextField`, `Select` | none | Full width; 16px text on phones so iOS Safari does not zoom. |
 | `DataTable` | density, page size | Under 600px: one card per row. Otherwise a table that scrolls inside its own box. Paging, loading and empty states built in. |
 | `ConfirmDialog` | none | Full screen on phones. |
+| `Section`, `FormGrid`, `ButtonRow`, `Caption` | none | Titled card, form columns that collapse to one on phones, wrapping button row, secondary text. |
+| `StatusChip`, `Checkbox` | none | Status words always shown (colour is never the only signal). |
+| `TabBar` | none | Scrolls sideways on phones. |
+| `PromptDialog` | none | Replaces the browser prompt box; full screen on phones; empty answers are not submitted. |
+| `NoticeMenu` | none | Unread count and list under the button; sized to the screen. |
+| `DataTable` `footer` | none | Totals row under the table, or a summary card on phones. |
 | `Alert`, `Toast`, `EmptyState`, `LoadingState` | none | Announced to assistive technology (`role` alert or status). |
 
 ## Browser and device support
