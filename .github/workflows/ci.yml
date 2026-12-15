@@ -11,3 +11,13 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run registry:check
+  browsers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm install --no-audit --no-fund --legacy-peer-deps
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright test --project=firefox --project=safari-webkit --project=chrome
+        env: { CI: "1" }

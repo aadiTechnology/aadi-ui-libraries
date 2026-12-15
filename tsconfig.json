@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler", "strict": true, "skipLibCheck": true,
-    "noEmit": true, "baseUrl": ".", "paths": { "@aadi/design-tokens": ["packages/design-tokens/src/index.ts"], "@aadi/theme-engine": ["packages/theme-engine/src/index.ts"] }
+    "noEmit": true, "resolveJsonModule": true, "esModuleInterop": true, "jsx": "react-jsx", "baseUrl": ".", "paths": { "@aadi/design-tokens": ["packages/design-tokens/src/index.ts"], "@aadi/theme-engine": ["packages/theme-engine/src/index.ts"] }
   },
   "include": ["packages/*/src", "packages/*/test"]
 }

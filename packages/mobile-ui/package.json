@@ -1,0 +1,12 @@
+{
+  "name": "@aadi/mobile-ui",
+  "version": "0.1.0",
+  "description": "Reusable React Native (Expo) components for Aadi mobile apps. Look and defaults come from the resolved @aadi/theme-engine configuration (platform, product, tenant, user).",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": { "@aadi/design-tokens": "0.1.0", "@aadi/theme-engine": "0.1.0" },
+  "peerDependencies": { "react": ">=18", "react-native": ">=0.74" },
+  "publishConfig": { "registry": "https://npm.pkg.github.com" },
+  "repository": "github:aadiTechnology/aadi-ui-libraries"
+}

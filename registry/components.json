@@ -2,9 +2,468 @@
   "schemaVersion": 1,
   "note": "Search this file before creating any UI component. Status: proposed | in_development | approved | deprecated.",
   "components": [
-    { "name": "Button", "package": "@aadi/web-ui", "platform": ["web"], "category": "buttons", "status": "proposed", "configurableProperties": ["size", "shape"], "documentation": "docs/components/button.md" },
-    { "name": "PrimaryButton", "package": "@aadi/mobile-ui", "platform": ["mobile"], "category": "buttons", "status": "proposed", "configurableProperties": ["size", "shape"], "documentation": "docs/components/button.md" },
-    { "name": "DataTable", "package": "@aadi/web-ui", "platform": ["web"], "category": "data-display", "status": "proposed", "configurableProperties": ["density", "pageSize"], "documentation": "docs/components/data-table.md" },
-    { "name": "ListItem", "package": "@aadi/mobile-ui", "platform": ["mobile"], "category": "data-display", "status": "proposed", "configurableProperties": [], "documentation": "docs/components/data-table.md", "note": "The mobile equivalent of DataTable (list and card patterns)" }
+    {
+      "name": "AadiProvider",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "providers",
+      "description": "Wraps the app: builds the MUI theme from the resolved configuration and exposes it (useAadiConfig).",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "AppShell",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "layout",
+      "description": "Page frame: tenant brand name and logo, sidebar or top tabs, drawer menu on phones and portrait tablets, safe areas.",
+      "status": "approved",
+      "configurableProperties": [
+        "navigationMode",
+        "contentWidth",
+        "branding.name",
+        "branding.logoUrl"
+      ],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "PageHeader",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "layout",
+      "description": "Title, subtitle and actions; stacks on phones.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "Button",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "buttons",
+      "description": "Primary, secondary, text and danger buttons with a loading state; 44px touch targets on touch screens.",
+      "status": "approved",
+      "configurableProperties": [
+        "size",
+        "shape"
+      ],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "TextField",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "form-fields",
+      "description": "Labelled text, email, password, number, date, tel and search input with error text; 16px on phones.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "Select",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "selection",
+      "description": "Labelled single choice with an optional empty option.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "DataTable",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "data-display",
+      "description": "Table on tablets and laptops, one card per row on phones; paging, density, loading and empty states.",
+      "status": "approved",
+      "configurableProperties": [
+        "density",
+        "pageSize"
+      ],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "Alert",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "feedback",
+      "description": "Inline message announced to screen readers.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "Toast",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "feedback",
+      "description": "Brief confirmation message.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "ConfirmDialog",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "feedback",
+      "description": "Confirm or cancel dialog; full screen on phones.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "EmptyState",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "utility-states",
+      "description": "Nothing-here message with an optional action.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "LoadingState",
+      "package": "@aadi/web-ui",
+      "version": "0.1.0",
+      "platform": [
+        "web"
+      ],
+      "category": "utility-states",
+      "description": "Centered spinner announced as loading.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/web-ui.md"
+    },
+    {
+      "name": "AadiMobileProvider",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "providers",
+      "description": "Builds the mobile theme from the resolved configuration and device colour scheme (useAadiMobile).",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "ScreenContainer",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "layout",
+      "description": "Safe areas, keyboard avoidance, scrolling and a readable column on tablets and in landscape.",
+      "status": "approved",
+      "configurableProperties": [
+        "contentWidth"
+      ],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "PrimaryButton",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "buttons",
+      "description": "Filled button, optional danger and busy states; at least 44pt tall.",
+      "status": "approved",
+      "configurableProperties": [
+        "size",
+        "shape"
+      ],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "SecondaryButton",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "buttons",
+      "description": "Outlined button, optional danger and busy states.",
+      "status": "approved",
+      "configurableProperties": [
+        "size",
+        "shape"
+      ],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "TextInput",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "form-fields",
+      "description": "Labelled input with error text; 44pt minimum height.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "Select",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "selection",
+      "description": "Single choice from a short list.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "Card",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "data-display",
+      "description": "Titled surface that follows the theme.",
+      "status": "approved",
+      "configurableProperties": [
+        "borderRadius"
+      ],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "ListItem",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "data-display",
+      "description": "Title, subtitle and trailing content; tappable when given onPress.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "Row",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "layout",
+      "description": "Label and value on a line that wraps.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "Caption",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "data-display",
+      "description": "Muted secondary text.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "Alert",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "feedback",
+      "description": "Inline message (error, success, warning), announced to screen readers.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "ConfirmDialog",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "feedback",
+      "description": "Confirm or cancel dialog usable in portrait and landscape.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "EmptyState",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "utility-states",
+      "description": "Nothing-here message with an optional action.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    },
+    {
+      "name": "LoadingIndicator",
+      "package": "@aadi/mobile-ui",
+      "version": "0.1.0",
+      "platform": [
+        "mobile"
+      ],
+      "category": "utility-states",
+      "description": "Spinner announced as loading.",
+      "status": "approved",
+      "configurableProperties": [],
+      "dependencies": [
+        "@aadi/design-tokens",
+        "@aadi/theme-engine"
+      ],
+      "documentation": "docs/components/mobile-ui.md"
+    }
   ]
 }
