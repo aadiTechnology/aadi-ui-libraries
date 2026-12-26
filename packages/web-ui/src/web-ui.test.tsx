@@ -136,3 +136,10 @@ describe("AppShell", () => {
     expect(screen.getAllByRole("tab").length).toBe(2);
   });
 });
+
+describe("top bar actions", () => {
+  it("shows its buttons in the bar's text colour, not the bar's own colour", () => {
+    wrap(<AppShell nav={[]} current="" onNavigate={() => undefined} headerActions={<><Button variant="text" href="/auth/logout">Sign out</Button><Button variant="secondary">Notices</Button></>}>x</AppShell>);
+    expect(getComputedStyle(screen.getByRole("link", { name: "Sign out" })).color).toBe("inherit"); // outlined buttons: jsdom ignores specificity, checked in a browser
+  });
+});
