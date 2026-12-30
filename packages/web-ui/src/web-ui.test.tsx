@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach } from "vitest";
 import { useState } from "react";
 import { resolve } from "@aadi/theme-engine";
-import { AadiProvider, Alert, AppShell, Button, buildTheme, ConfirmDialog, DataTable, EmptyState, PageHeader, Select, TextField, useAadiConfig } from "./index";
+import { AadiProvider, Alert, AppShell, greetingFor, Button, buildTheme, ConfirmDialog, DataTable, EmptyState, PageHeader, Select, TextField, useAadiConfig } from "./index";
 
 afterEach(cleanup);
 const wrap = (ui: React.ReactElement, config = resolve({}).config) => render(<AadiProvider config={config}>{ui}</AadiProvider>);
@@ -141,5 +141,41 @@ describe("top bar actions", () => {
   it("shows its buttons in the bar's text colour, not the bar's own colour", () => {
     wrap(<AppShell nav={[]} current="" onNavigate={() => undefined} headerActions={<><Button variant="text" href="/auth/logout">Sign out</Button><Button variant="secondary">Notices</Button></>}>x</AppShell>);
     expect(getComputedStyle(screen.getByRole("link", { name: "Sign out" })).color).toBe("inherit"); // outlined buttons: jsdom ignores specificity, checked in a browser
+  });
+});
+
+describe("AppShell header options (0.2.0)", () => {
+  const profile = { name: "Anupama Sagale", role: "Admin", email: "a@example.com", items: [{ key: "p", label: "My profile", onSelect: vi.fn() }, { key: "o", label: "Logout", href: "/auth/logout" }] };
+  it("shows the platform logo when the tenant has none, and the tenant's logo when it has one", () => {
+    const a = wrap(<AppShell nav={[]} current="" onNavigate={() => undefined} logoUrl="/platform.png">x</AppShell>);
+    expect(a.container.querySelector("img")?.getAttribute("src")).toBe("/platform.png");
+    cleanup();
+    const { config } = resolve({ tenant: { branding: { logoUrl: "https://cdn.example.com/t.svg" } } });
+    const b = wrap(<AppShell nav={[]} current="" onNavigate={() => undefined} logoUrl="/platform.png">x</AppShell>, config);
+    expect(b.container.querySelector("img")?.getAttribute("src")).toBe("https://cdn.example.com/t.svg");
+  });
+  it("opens an avatar menu with name, email and the items", () => {
+    wrap(<AppShell nav={[]} current="" onNavigate={() => undefined} variant="light" profile={profile}>x</AppShell>);
+    fireEvent.click(screen.getByRole("button", { name: /Account menu for Anupama Sagale/ }));
+    expect(screen.getByText("a@example.com")).toBeTruthy();
+    expect(screen.getByRole("menuitem", { name: "Logout" }).getAttribute("href")).toBe("/auth/logout");
+    fireEvent.click(screen.getByRole("menuitem", { name: "My profile" }));
+    expect(profile.items[0].onSelect).toHaveBeenCalled();
+  });
+  it("greets by Indian Standard Time, not the device's zone", () => {
+    expect(greetingFor(new Date("2026-12-29T02:00:00Z"))).toBe("Good morning");   // 07:30 IST
+    expect(greetingFor(new Date("2026-12-29T07:00:00Z"))).toBe("Good afternoon"); // 12:30 IST
+    expect(greetingFor(new Date("2026-12-29T12:00:00Z"))).toBe("Good evening");   // 17:30 IST
+    expect(greetingFor(new Date("2026-12-29T18:00:00Z"))).toBe("Good evening");   // 23:30 IST
+    expect(greetingFor(new Date("2026-12-29T18:40:00Z"))).toBe("Good morning");   // 00:10 IST next day
+  });
+  it("shows the greeting with the person's name", () => {
+    wrap(<AppShell nav={[]} current="" onNavigate={() => undefined} greetingName="Anupama">x</AppShell>);
+    expect(screen.getByTestId("greeting").textContent).toMatch(/^Good (morning|afternoon|evening), Anupama$/);
+  });
+  it("keeps the old look when no new option is given", () => {
+    wrap(<AppShell nav={[]} current="" onNavigate={() => undefined} userLabel="x@y.z">x</AppShell>);
+    expect(screen.queryByTestId("greeting")).toBeNull();
+    expect(screen.getByText("x@y.z")).toBeTruthy();
   });
 });

@@ -22,12 +22,12 @@
     {
       "name": "AppShell",
       "package": "@aadi/web-ui",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "platform": [
         "web"
       ],
       "category": "layout",
-      "description": "Page frame: tenant brand name and logo, sidebar or top tabs, drawer menu on phones and portrait tablets, safe areas.",
+      "description": "Page frame: tenant brand name and logo, sidebar or top tabs, drawer menu on phones and portrait tablets, safe areas. Optional light header with platform logo, IST greeting and an avatar menu (profile, logout).",
       "status": "approved",
       "configurableProperties": [
         "navigationMode",
@@ -604,7 +604,7 @@
     {
       "name": "NoticeMenu",
       "package": "@aadi/web-ui",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "platform": [
         "web"
       ],

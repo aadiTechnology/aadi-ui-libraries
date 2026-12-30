@@ -27,7 +27,7 @@ const { config } = resolve({ tenant: await fetchTenantConfig() });
 | `StatusChip`, `Checkbox` | none | Status words always shown (colour is never the only signal). |
 | `TabBar` | none | Scrolls sideways on phones. |
 | `PromptDialog` | none | Replaces the browser prompt box; full screen on phones; empty answers are not submitted. |
-| `NoticeMenu` | none | Unread count and list under the button; sized to the screen. |
+| `NoticeMenu` | none | Unread count and list under the button; sized to the screen. `bell` shows a bell icon button instead of the word. |
 | `DataTable` `footer` | none | Totals row under the table, or a summary card on phones. |
 | `Alert`, `Toast`, `EmptyState`, `LoadingState` | none | Announced to assistive technology (`role` alert or status). |
 
@@ -39,3 +39,12 @@ Apps should include `<meta name="viewport" content="width=device-width, initial-
 ## Rules
 
 Look is configuration, never authorization: hiding a button never replaces a server check. Do not copy these components into a product or fork them for one tenant; ask for a backward-compatible option instead.
+
+## AppShell header options (0.2.0, all optional)
+
+```tsx
+<AppShell variant="light" logoUrl="/aadi-technology-logo.png" greetingName="Anupama"
+  profile={{ name: "Anupama Sagale", role: "Admin", email: "a@b.c", items: [{ key: "profile", label: "My profile", onSelect: openProfile }, { key: "out", label: "Logout", href: "/auth/logout" }] }}
+  headerActions={<NoticeMenu bell ... />} nav={nav} current={page} onNavigate={setPage}>
+```
+`variant="light"` gives a white bar; `logoUrl` is the platform logo (a tenant's own `branding.logoUrl` wins); `greetingName` shows Good morning/afternoon/evening in Indian Standard Time (`greetingFor(date, zone)` is exported); `profile` adds the avatar menu. Without these props the bar looks as before.
